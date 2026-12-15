@@ -24,24 +24,24 @@ I'm working on deploying a Python full-stack Raily application on Azure Kubernet
 
 commands used 
 kubernets :
-kubectl apply pod
-kubectl get pod
-kubectl get service
-kubectl logs pod
+kubectl apply pod, 
+kubectl get pod,
+kubectl get service,
+kubectl logs pod,
 kubectl describe pod
 
 terraform:
-terraform init
-terraform fmt
-terraform validate
-terraform plan
-terraform apply
+terraform init,
+terraform fmt,
+terraform validate,
+terraform plan,
+terraform apply,
 
 docker :
-docker build -t image name
-docker run
-docker describe name
-docker compose build
+docker build -t image name,
+docker run,
+docker describe name,
+docker compose build,
 docker compose up
 docker tag
 docker push image
