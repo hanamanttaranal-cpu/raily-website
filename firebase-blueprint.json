@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated passenger profile metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Passenger display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Optional avatar URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "RailwayQueryRecord": {
+      "title": "RailwayQueryRecord",
+      "description": "Passenger inquiry submitted to the Railway AI Assistant and its structured response.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the passenger who submitted the query."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["schedules", "ticketing", "pnr_status", "refunds", "luggage", "accessibility", "general"],
+          "description": "Classified railway inquiry department."
+        },
+        "queryText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1500,
+          "description": "Customer question."
+        },
+        "answer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6000,
+          "description": "AI passenger desk response."
+        },
+        "recommendedStep": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400,
+          "description": "Next official action or counter guidance."
+        },
+        "referenceCode": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional train number or PNR reference."
+        },
+        "latencyMs": {
+          "type": "integer",
+          "description": "Response latency in milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "category",
+        "queryText",
+        "answer",
+        "recommendedStep",
+        "referenceCode",
+        "latencyMs",
+        "createdAt"
+      ]
+    },
+    "SavedTrip": {
+      "title": "SavedTrip",
+      "description": "Passenger saved train route or booking watch.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the passenger."
+        },
+        "trainNumber": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 16,
+          "pattern": "^[A-Z0-9\\-]+$",
+          "description": "Official train service number."
+        },
+        "trainName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Train service name."
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Departure station."
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Arrival station."
+        },
+        "departureTime": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "description": "Scheduled departure time."
+        },
+        "travelDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 20,
+          "description": "Planned travel date."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Passenger journey note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "trainNumber",
+        "trainName",
+        "origin",
+        "destination",
+        "departureTime",
+        "travelDate",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only passenger profile documents."
+    },
+    "/railwayQueries/{queryId}": {
+      "schema": {
+        "$ref": "#/entities/RailwayQueryRecord"
+      },
+      "description": "Saved AI customer query transcripts owned by authenticated passengers."
+    },
+    "/savedTrips/{tripId}": {
+      "schema": {
+        "$ref": "#/entities/SavedTrip"
+      },
+      "description": "Saved train services and journey bookmarks owned by authenticated passengers."
+    }
+  }
+}

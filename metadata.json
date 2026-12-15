@@ -1,0 +1,8 @@
+{
+  "name": "PyStack Studio",
+  "description": "Interactive Python AI fullstack application and Docker MySQL compose workbench with live endpoint testing and saved stack blueprints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
