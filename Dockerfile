@@ -4,14 +4,14 @@ FROM node:22-slim AS builder
 WORKDIR /app
 
 COPY package.json ./
-RUN npm install
+RUN npm install --legacy-peer-deps
 
 COPY index.html tsconfig.json vite.config.ts firebase-applet-config.json server.ts ./
 COPY src ./src
 
 RUN npm run build
 
-# Stage 2: Production runtime
+# Stage 2: Production runtime (non-root for AKS / Kubernetes)
 FROM node:22-slim AS runner
 
 WORKDIR /app
@@ -20,11 +20,14 @@ ENV NODE_ENV=production \
     PORT=3000
 
 COPY package.json ./
-RUN npm install --omit=dev && npm cache clean --force
+RUN npm install --omit=dev --legacy-peer-deps && npm cache clean --force
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/firebase-applet-config.json ./firebase-applet-config.json
 COPY --from=builder /app/server.ts ./server.ts
+
+RUN chown -R node:node /app
+USER node
 
 EXPOSE 3000
 

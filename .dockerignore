@@ -7,3 +7,4 @@ dist
 .aistudio
 *.log
 coverage
+k8s
