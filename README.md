@@ -1,3 +1,6 @@
+
+proof : https://lnkd.in/p/d2FQQuM6
+
 **Project: Python Full-Stack Raily Application Deployment on Azure AKS**
 
 
